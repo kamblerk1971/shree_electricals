@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>श्री इलेक्ट्रिकल्स – सौरभ लगड | दौंड, पुणे</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Hind:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Electrician brand: navy (trust/uniform), live-wire amber (current/copper), signal red (urgency/emergency) */
+  --navy:#0E1B4D;
+  --navy2:#16236B;
+  --navy-ink:#0A1238;
+  --amber:#E8920A;
+  --amber-deep:#C2740A;
+  --amber-soft:#FEF3E0;
+  --copper:#B5651D;
+  --red:#D7301F;
+  --red-soft:#FDECEA;
+  --green:#1B8A4A;
+  --green-soft:#E9F7EF;
+  --grey-soft:#EEECE6;
+  --grey-ink:#8A8D99;
+  --paper:#FBFAF7;
+  --ink:#181A20;
+  --ink2:#3D4150;
+  --muted:#6B6F7E;
+  --border:#E7E4DC;
+  --border2:#DEDAD0;
+  --white:#FFFFFF;
+  --wa:#25D366;
+  --r8:8px; --r12:12px; --r18:18px; --r28:28px;
+  --shadow-sm:0 2px 10px rgba(14,27,77,0.06);
+  --shadow-md:0 10px 34px rgba(14,27,77,0.10);
+  --shadow-lg:0 22px 60px rgba(14,27,77,0.16);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Hind','Inter',sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.dev{font-family:'Tiro Devanagari Marathi','Hind',serif}
+.head-dev{font-family:'Baloo 2','Hind',sans-serif}
+img,svg{display:block}
+a{color:inherit}
+::selection{background:var(--amber-soft);color:var(--navy-ink)}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* ── Decorative circuit-line backdrop, used sparingly ── */
+.circuit-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 3px 3px,rgba(232,146,10,0.35) 1.4px,transparent 0);
+  background-size:34px 34px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,black 30%,black 70%,transparent);
+  mask-image:linear-gradient(180deg,transparent,black 30%,black 70%,transparent);
+  opacity:0.5;
+}
+
+/* ── TOP UTILITY BAR ── */
+.util-bar{
+  background:var(--navy-ink);
+  color:rgba(255,255,255,0.82);
+  font-size:0.78rem;
+  padding:7px clamp(1.25rem,4vw,3.5rem);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;
+}
+.util-left{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.util-item{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.util-item b{color:#FFD98A;font-weight:600}
+.util-right{display:flex;align-items:center;gap:8px;font-weight:500}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#39D27A;position:relative;flex-shrink:0}
+.pulse-dot::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:1.5px solid #39D27A;animation:pulse 2s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(0.6);opacity:0.9}100%{transform:scale(2.1);opacity:0}}
+@media(max-width:680px){.util-bar{font-size:0.7rem;flex-wrap:wrap;justify-content:center;gap:0.4rem 1rem}}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(251,250,247,0.92);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border);
+  height:76px;
+  display:flex;align-items:center;
+  padding:0 clamp(1.25rem,4vw,3.5rem);
+  justify-content:space-between;
+  transition:box-shadow 0.25s;
+}
+.nav.scrolled{box-shadow:0 4px 20px rgba(14,27,77,0.08)}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-bolt{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 60%,#22338F 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;box-shadow:0 4px 14px rgba(14,27,77,0.3);
+}
+.nav-logo-bolt svg{width:22px;height:22px}
+.nav-logo-text{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.12rem;color:var(--ink);line-height:1.15}
+.nav-logo-sub{font-size:0.72rem;color:var(--muted);font-weight:500;letter-spacing:0.01em}
+.nav-links{display:flex;align-items:center;gap:2.1rem}
+.nav-links a{
+  font-size:0.92rem;color:var(--ink2);text-decoration:none;font-weight:500;
+  position:relative;padding:6px 0;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--amber);transition:width 0.2s;
+}
+.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:0.7rem}
+.nav-call{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--navy);color:white;border:none;border-radius:10px;
+  padding:0.6rem 1.3rem;font-size:0.88rem;font-weight:600;text-decoration:none;
+  transition:background 0.18s,transform 0.15s,box-shadow 0.18s;
+  box-shadow:0 3px 10px rgba(14,27,77,0.2);
+  white-space:nowrap;
+}
+.nav-call:hover{background:var(--navy2);transform:translateY(-1.5px);box-shadow:0 6px 18px rgba(14,27,77,0.3)}
+.nav-menu-btn{display:none;background:none;border:none;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;border-radius:10px}
+.nav-menu-btn:hover{background:var(--border)}
+@media(max-width:880px){.nav-links{display:none}.nav-menu-btn{display:flex}}
+
+/* mobile drawer */
+.mdrawer{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(10,18,56,0.5);
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.mdrawer.open{opacity:1;pointer-events:auto}
+.mdrawer-panel{
+  position:absolute;top:0;right:0;width:min(78vw,340px);height:100%;
+  background:var(--paper);padding:1.5rem;
+  transform:translateX(100%);transition:transform 0.3s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+.mdrawer.open .mdrawer-panel{transform:translateX(0)}
+.mdrawer-close{align-self:flex-end;background:none;border:none;width:40px;height:40px;cursor:pointer}
+.mdrawer-panel a{
+  font-size:1.1rem;font-weight:600;padding:0.9rem 0.5rem;border-bottom:1px solid var(--border);
+  text-decoration:none;color:var(--ink);
+}
+.mdrawer-panel .nav-call{margin-top:1.25rem;justify-content:center}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  display:grid;grid-template-columns:1.08fr 0.92fr;
+  align-items:center;gap:2rem;
+  max-width:1440px;margin:0 auto;
+  padding:clamp(2.75rem,6vw,5.5rem) clamp(1.25rem,4vw,3.5rem) 4rem;
+}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:2.5rem}}
+.hero-left{position:relative;z-index:2}
+.hero-trust{
+  display:inline-flex;align-items:center;gap:9px;
+  background:white;border:1px solid var(--border2);border-radius:100px;
+  padding:0.4rem 1.1rem 0.4rem 0.5rem;margin-bottom:1.75rem;
+  font-size:0.82rem;font-weight:600;color:var(--ink2);box-shadow:var(--shadow-sm);
+}
+.trust-dot{
+  width:26px;height:26px;background:var(--green-soft);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--green);font-size:0.78rem;font-weight:700;
+}
+.hero-eyebrow{
+  font-family:'Tiro Devanagari Marathi',serif;font-style:italic;
+  font-size:clamp(0.85rem,1.6vw,0.95rem);color:var(--copper);font-weight:400;
+  margin-bottom:0.6rem;letter-spacing:0.01em;
+}
+.hero-h1{
+  font-family:'Baloo 2',sans-serif;
+  font-size:clamp(2.7rem,5.4vw,4.6rem);
+  font-weight:800;line-height:1.04;color:var(--navy-ink);
+  margin-bottom:1.4rem;letter-spacing:-0.01em;
+}
+.hero-h1 .accent{color:var(--amber);position:relative;display:inline-block}
+.hero-h1 .accent::after{
+  content:'';position:absolute;left:0;right:0;bottom:0.06em;height:0.22em;
+  background:var(--amber-soft);z-index:-1;border-radius:3px;
+}
+.hero-desc{
+  font-size:1.12rem;color:var(--ink2);line-height:1.75;
+  max-width:500px;margin-bottom:2.25rem;font-weight:400;
+}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2.75rem}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--navy);color:white;border-radius:13px;
+  padding:1rem 2.1rem;font-size:1.02rem;font-weight:700;text-decoration:none;
+  transition:background 0.18s,transform 0.18s,box-shadow 0.18s;
+  box-shadow:0 8px 22px rgba(14,27,77,0.28);
+}
+.btn-primary:hover{background:var(--navy2);transform:translateY(-3px);box-shadow:0 14px 32px rgba(14,27,77,0.34)}
+.btn-primary:active{transform:translateY(-1px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:9px;
+  background:white;color:var(--ink);border:1.5px solid var(--border2);border-radius:13px;
+  padding:1rem 1.8rem;font-size:1.02rem;font-weight:700;text-decoration:none;
+  transition:border-color 0.18s,background 0.18s,transform 0.18s,box-shadow 0.18s;
+}
+.btn-secondary:hover{border-color:var(--wa);background:#F4FCF7;transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.wa-dot{width:24px;height:24px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa-dot .wa-ico{width:13px;height:13px;color:white}
+
+.hero-stats{display:flex;gap:clamp(1.5rem,4vw,2.5rem);flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;gap:2px}
+.stat-num{font-family:'Baloo 2',sans-serif;font-size:1.7rem;font-weight:700;color:var(--navy-ink);letter-spacing:-0.01em}
+.stat-lbl{font-size:0.78rem;color:var(--muted);font-weight:500}
+
+/* Hero visual — switchboard / job card */
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+@media(max-width:920px){.hero-right{margin-top:1rem}}
+.hero-card-stack{position:relative;width:min(380px,88vw);height:480px}
+.hcard{
+  position:absolute;background:white;border:1px solid var(--border2);
+  border-radius:var(--r28);overflow:hidden;
+}
+.hcard-back{
+  width:88%;height:90%;top:0;left:10%;z-index:1;
+  transform:rotate(5deg);box-shadow:var(--shadow-sm);
+  background:linear-gradient(165deg,var(--amber-soft),white);
+}
+.hcard-main{
+  width:96%;height:96%;top:14px;left:0;z-index:2;
+  box-shadow:var(--shadow-lg);
+}
+.hcard-visual{
+  width:100%;height:42%;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(232,146,10,0.25),transparent 55%),
+    linear-gradient(155deg,var(--navy) 0%,var(--navy2) 55%,#1C2D80 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hcard-visual .switch-row{display:flex;gap:10px;position:absolute;bottom:14px;left:18px}
+.switch-tile{width:20px;height:28px;border-radius:4px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22)}
+.switch-tile.on{background:var(--amber)}
+.hcard-visual-center{color:white;text-align:center;position:relative;z-index:2}
+.hcard-visual-center p{font-family:'Baloo 2',sans-serif;font-size:1.65rem;font-weight:700;line-height:1.1}
+.hcard-visual-center small{font-size:0.68rem;opacity:0.65;letter-spacing:0.14em;font-weight:600}
+.hcard-body{padding:1.5rem 1.6rem}
+.hcard-name{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.18rem;color:var(--ink);margin-bottom:0.3rem}
+.hcard-addr{font-size:0.84rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.5}
+.hcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
+.hcard-tag{
+  font-size:0.74rem;font-weight:600;padding:5px 11px;border-radius:100px;
+  background:var(--paper);color:var(--ink2);border:1px solid var(--border);
+}
+.hcard-phone-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--paper);border-radius:11px;padding:0.75rem 1rem;border:1px solid var(--border);
+}
+.hcard-phone-row span{font-weight:700;font-size:1.02rem;color:var(--ink);letter-spacing:0.4px}
+
+.floating-badge{
+  position:absolute;background:white;border-radius:14px;border:1px solid var(--border2);
+  box-shadow:var(--shadow-md);padding:0.8rem 1.05rem;z-index:10;
+  display:flex;align-items:center;gap:9px;
+  animation:float 4.5s ease-in-out infinite;
+}
+.fb-top{top:-2%;right:-4%;animation-delay:0s}
+.fb-btm{bottom:8%;left:-7%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fb-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.fb-icon-green{background:var(--green-soft)}
+.fb-icon-gold{background:var(--amber-soft)}
+.fb-label{font-size:0.7rem;color:var(--muted);font-weight:500}
+.fb-value{font-size:0.85rem;font-weight:700}
+
+@media (prefers-reduced-motion: reduce){
+  .floating-badge,.pulse-dot::after{animation:none}
+}
+
+/* ── SECTION SCAFFOLDING ── */
+.section{padding:5rem clamp(1.25rem,4vw,3.5rem);max-width:1440px;margin:0 auto}
+.sec-head{margin-bottom:3rem;max-width:640px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.08em;
+  color:var(--amber-deep);text-transform:uppercase;margin-bottom:0.9rem;
+}
+.sec-tag::before{content:'';width:18px;height:2px;background:var(--amber-deep);display:inline-block;border-radius:2px}
+.sec-title{
+  font-family:'Baloo 2',sans-serif;font-size:clamp(1.7rem,3.4vw,2.6rem);
+  font-weight:700;color:var(--navy-ink);letter-spacing:-0.01em;line-height:1.18;
+}
+.sec-sub{margin-top:0.85rem;font-size:1.04rem;color:var(--muted);line-height:1.6}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.1rem}
+.srv-card{
+  background:white;border:1px solid var(--border);border-radius:var(--r18);
+  padding:1.85rem 1.6rem;display:flex;flex-direction:column;gap:1.1rem;
+  transition:transform 0.22s cubic-bezier(.22,1,.36,1),box-shadow 0.22s,border-color 0.22s;
+  position:relative;overflow:hidden;
+}
+.srv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.srv-card[data-accent="navy"]::before{background:var(--navy)}
+.srv-card[data-accent="red"]::before{background:var(--red)}
+.srv-card[data-accent="gold"]::before{background:var(--amber)}
+.srv-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:transparent}
+.srv-card:hover::before{transform:scaleX(1)}
+
+/* Icons start neutral grey; reveal their brand colour only on hover/focus —
+   a single calm visual language across all 7 services instead of mixed
+   emoji + a one-off raster image. */
+.srv-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grey-soft);
+  transition:background 0.25s ease,transform 0.25s ease;
+}
+.srv-icon-svg{width:26px;height:26px;color:var(--grey-ink);transition:color 0.25s ease}
+.srv-card:hover .srv-icon,.srv-card:focus-within .srv-icon{transform:scale(1.06) rotate(-3deg)}
+.srv-card[data-accent="red"]:hover .srv-icon,.srv-card[data-accent="red"]:focus-within .srv-icon{background:var(--red-soft)}
+.srv-card[data-accent="red"]:hover .srv-icon-svg,.srv-card[data-accent="red"]:focus-within .srv-icon-svg{color:var(--red)}
+.srv-card[data-accent="navy"]:hover .srv-icon,.srv-card[data-accent="navy"]:focus-within .srv-icon{background:#EBEEF9}
+.srv-card[data-accent="navy"]:hover .srv-icon-svg,.srv-card[data-accent="navy"]:focus-within .srv-icon-svg{color:var(--navy)}
+.srv-card[data-accent="gold"]:hover .srv-icon,.srv-card[data-accent="gold"]:focus-within .srv-icon{background:var(--amber-soft)}
+.srv-card[data-accent="gold"]:hover .srv-icon-svg,.srv-card[data-accent="gold"]:focus-within .srv-icon-svg{color:var(--amber-deep)}
+@media (prefers-reduced-motion: reduce){.srv-icon{transition:none}.srv-card:hover .srv-icon{transform:none}}
+
+.srv-title{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:1.04rem;color:var(--ink);line-height:1.4}
+.srv-desc{font-size:0.89rem;color:var(--muted);line-height:1.6}
+.srv-inquire{
+  margin-top:auto;display:inline-flex;align-items:center;gap:6px;
+  font-size:0.82rem;font-weight:700;color:var(--wa);text-decoration:none;
+  padding-top:0.4rem;border-top:1px dashed var(--border);width:fit-content;
+}
+.srv-inquire .wa-ico{width:15px;height:15px;color:var(--wa)}
+.srv-inquire:hover{text-decoration:underline}
+
+/* ── WHY US ── */
+.why-section{background:var(--navy-ink);position:relative;overflow:hidden}
+.why-section::before{
+  content:'';position:absolute;top:-30%;right:-10%;width:60%;height:160%;
+  background:radial-gradient(circle,rgba(232,146,10,0.10),transparent 65%);
+}
+.why-inner{padding:5rem clamp(1.25rem,4vw,3.5rem);max-width:1440px;margin:0 auto;position:relative;z-index:2}
+.why-section .sec-tag{color:#FFC766}
+.why-section .sec-tag::before{background:#FFC766}
+.why-section .sec-title{color:white}
+.why-section .sec-sub{color:rgba(255,255,255,0.6)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+@media(max-width:880px){.why-grid{grid-template-columns:1fr;gap:2.5rem}}
+.why-features{display:flex;flex-direction:column;gap:1rem}
+.why-feat{
+  display:flex;gap:1.1rem;align-items:flex-start;padding:1.4rem 1.5rem;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r18);transition:background 0.2s,transform 0.2s,border-color 0.2s;
+}
+.why-feat:hover{background:rgba(255,255,255,0.085);transform:translateX(4px);border-color:rgba(255,255,255,0.2)}
+.why-feat-icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+}
+.why-feat-text h4{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:1rem;color:white;margin-bottom:0.35rem}
+.why-feat-text p{font-size:0.87rem;color:rgba(255,255,255,0.58);line-height:1.6}
+
+.profile-card{
+  background:white;border-radius:var(--r28);padding:2.1rem;
+  box-shadow:0 25px 70px rgba(0,0,0,0.35);
+}
+.profile-top{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.6rem}
+.avatar{
+  width:66px;height:66px;border-radius:18px;
+  background:linear-gradient(150deg,var(--navy),var(--navy2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',sans-serif;font-size:1.45rem;font-weight:700;color:white;flex-shrink:0;
+}
+.profile-name{font-family:'Baloo 2',sans-serif;font-size:1.26rem;font-weight:700;color:var(--ink)}
+.profile-role{font-size:0.85rem;color:var(--muted);margin-top:2px}
+.stars{color:#F5A623;font-size:0.92rem;letter-spacing:2px;margin-top:5px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin-bottom:1.6rem}
+.pstat{background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:1rem 0.5rem;text-align:center}
+.pstat-n{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.3rem;color:var(--navy-ink)}
+.pstat-l{font-size:0.71rem;color:var(--muted);margin-top:3px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.6rem}
+.ptag{font-size:0.78rem;font-weight:600;padding:6px 13px;border-radius:100px}
+.ptag-navy{background:#EBEEF9;color:var(--navy)}
+.ptag-green{background:var(--green-soft);color:var(--green)}
+.ptag-gold{background:var(--amber-soft);color:var(--amber-deep)}
+.profile-cta{display:flex;flex-direction:column;gap:9px}
+.pcta-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:0.9rem 1.5rem;border-radius:13px;font-size:0.94rem;font-weight:700;
+  text-decoration:none;transition:transform 0.18s,box-shadow 0.18s;
+}
+.pcta-btn:hover{transform:translateY(-2.5px)}
+.pcta-call{background:var(--navy);color:white;box-shadow:0 8px 20px rgba(14,27,77,0.25)}
+.pcta-call:hover{box-shadow:0 12px 28px rgba(14,27,77,0.32)}
+.pcta-wa{background:var(--wa);color:white;box-shadow:0 8px 20px rgba(37,211,102,0.22)}
+.pcta-wa:hover{box-shadow:0 12px 28px rgba(37,211,102,0.3)}
+.pcta-wa .wa-ico{width:16px;height:16px;color:white}
+
+/* ── PROCESS ── */
+.process-rail{position:relative}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;position:relative;
+}
+@media(max-width:920px){.process-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.process-steps{grid-template-columns:1fr}}
+.proc-step{
+  background:white;border:1px solid var(--border);border-radius:var(--r18);
+  padding:1.9rem 1.6rem;position:relative;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.proc-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.proc-num{
+  position:absolute;top:1.4rem;right:1.5rem;
+  font-family:'Baloo 2',sans-serif;font-size:2.1rem;font-weight:700;
+  color:var(--border2);line-height:1;
+}
+.proc-icon{
+  width:50px;height:50px;border-radius:13px;background:var(--amber-soft);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;
+}
+.proc-title{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:1.04rem;color:var(--ink);margin-bottom:0.55rem}
+.proc-desc{font-size:0.87rem;color:var(--muted);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-section{background:var(--paper);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:920px){.testi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{
+  background:white;border:1px solid var(--border);border-radius:var(--r18);
+  padding:1.8rem;display:flex;flex-direction:column;gap:1.1rem;
+}
+.testi-stars{color:#F5A623;font-size:0.95rem;letter-spacing:2px}
+.testi-quote{font-size:0.94rem;color:var(--ink2);line-height:1.7}
+.testi-person{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:0.4rem}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--navy);color:white;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;
+  font-family:'Baloo 2',sans-serif;flex-shrink:0;
+}
+.testi-name{font-weight:600;font-size:0.87rem;color:var(--ink)}
+.testi-loc{font-size:0.76rem;color:var(--muted)}
+
+/* ── TRUST STRIP ── */
+.trust-strip{background:linear-gradient(155deg,var(--navy) 0%,var(--navy2) 100%);position:relative;overflow:hidden}
+.trust-strip::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(232,146,10,0.18),transparent 50%);
+}
+.trust-strip-inner{max-width:1440px;margin:0 auto;padding:4.5rem clamp(1.25rem,4vw,3.5rem);position:relative;z-index:2}
+.trust-strip .sec-title{color:white}
+.trust-strip .sec-tag{color:#FFC766}
+.trust-strip .sec-tag::before{background:#FFC766}
+.trust-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.3rem;margin-top:2.5rem}
+.trust-item{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  border-radius:var(--r18);padding:1.6rem;display:flex;flex-direction:column;gap:0.5rem;
+  transition:background 0.2s,transform 0.2s;
+}
+.trust-item:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px)}
+.trust-item-num{font-family:'Baloo 2',sans-serif;font-size:2.2rem;font-weight:700;color:white;letter-spacing:-0.02em}
+.trust-item-lbl{font-size:0.86rem;color:rgba(255,255,255,0.6)}
+.trust-tagline{
+  margin-top:2.75rem;border-top:1px solid rgba(255,255,255,0.14);padding-top:2.25rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem;
+}
+.trust-tagline-text{font-family:'Baloo 2',sans-serif;font-size:clamp(1.25rem,3vw,1.9rem);font-weight:700;color:white;letter-spacing:-0.01em}
+.trust-tagline-text span{color:#FFC766}
+.trust-badge{
+  display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.09);
+  border:1px solid rgba(255,255,255,0.18);border-radius:100px;padding:0.55rem 1.3rem;
+  color:rgba(255,255,255,0.78);font-size:0.85rem;font-weight:500;
+}
+
+/* ── FAQ ── */
+.faq-section{max-width:900px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.4rem 0.2rem;cursor:pointer;font-family:'Baloo 2',sans-serif;
+  font-weight:600;font-size:1.02rem;color:var(--ink);
+  background:none;border:none;width:100%;text-align:right;
+}
+.faq-q .plus{
+  width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--paper);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--amber-deep);
+  transition:transform 0.25s;
+}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;
+  font-size:0.93rem;color:var(--muted);line-height:1.7;padding:0 0.2rem;
+}
+.faq-item.open .faq-a{max-height:220px;padding:0 0.2rem 1.4rem}
+
+/* ── CONTACT ── */
+.contact-section{padding:5rem clamp(1.25rem,4vw,3.5rem);max-width:1440px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 400px;gap:3rem;align-items:start}
+@media(max-width:920px){.contact-grid{grid-template-columns:1fr;gap:2rem}}
+.contact-info-block{display:flex;flex-direction:column;gap:1rem}
+.contact-row{
+  display:flex;align-items:flex-start;gap:1rem;padding:1.3rem;
+  border:1px solid var(--border);border-radius:var(--r18);background:white;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.contact-row:hover{border-color:var(--border2);box-shadow:var(--shadow-sm)}
+.crow-icon{
+  width:42px;height:42px;flex-shrink:0;border-radius:11px;background:var(--paper);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.05rem;
+}
+.crow-lbl{font-size:0.76rem;color:var(--muted);font-weight:500;margin-bottom:3px}
+.crow-val{font-weight:600;font-size:0.97rem;color:var(--ink)}
+.map-embed{
+  border-radius:var(--r18);overflow:hidden;border:1px solid var(--border);
+  height:220px;margin-top:0.3rem;
+}
+.map-embed iframe{width:100%;height:100%;border:0}
+
+.booking-card{
+  background:white;border:1px solid var(--border2);border-radius:var(--r28);
+  box-shadow:var(--shadow-lg);overflow:hidden;position:sticky;top:96px;
+}
+.booking-card-header{
+  background:linear-gradient(155deg,var(--navy),var(--navy2));padding:1.9rem 2rem;color:white;position:relative;overflow:hidden;
+}
+.booking-card-header::after{
+  content:'';position:absolute;top:-40%;right:-20%;width:70%;height:180%;
+  background:radial-gradient(circle,rgba(232,146,10,0.22),transparent 60%);
+}
+.booking-card-header p{font-size:0.82rem;opacity:0.62;margin-bottom:0.3rem;position:relative}
+.booking-card-header h3{font-family:'Baloo 2',sans-serif;font-size:1.34rem;font-weight:700;line-height:1.25;position:relative}
+.booking-card-body{padding:1.9rem 2rem;display:flex;flex-direction:column;gap:1.05rem}
+.bcard-cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:1.05rem;border-radius:13px;font-size:0.98rem;font-weight:700;text-decoration:none;
+  transition:transform 0.18s,box-shadow 0.18s;
+}
+.bcard-cta:hover{transform:translateY(-2.5px)}
+.bcard-red{background:var(--red);color:white;box-shadow:0 8px 20px rgba(215,48,31,0.24)}
+.bcard-red:hover{box-shadow:0 12px 28px rgba(215,48,31,0.32)}
+.bcard-wa{background:var(--wa);color:white;box-shadow:0 8px 20px rgba(37,211,102,0.2)}
+.bcard-wa:hover{box-shadow:0 12px 28px rgba(37,211,102,0.28)}
+.bcard-wa .wa-ico{width:16px;height:16px;color:white}
+.bcard-divider{display:flex;align-items:center;gap:0.75rem;color:var(--muted);font-size:0.8rem}
+.bcard-divider::before,.bcard-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.bcard-note{text-align:center;font-size:0.8rem;color:var(--muted);line-height:1.6}
+.bcard-trust{display:flex;align-items:center;justify-content:center;gap:6px;font-size:0.78rem;color:var(--green);font-weight:600;background:var(--green-soft);padding:0.6rem;border-radius:10px}
+
+/* ── STICKY MOBILE CTA BAR ── */
+.mobile-cta-bar{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:250;
+  background:white;border-top:1px solid var(--border2);
+  padding:0.7rem 1rem;
+  box-shadow:0 -8px 24px rgba(0,0,0,0.08);
+  gap:0.7rem;
+}
+@media(max-width:680px){.mobile-cta-bar{display:flex}body{padding-bottom:76px}}
+.mcta{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:0.85rem;border-radius:12px;font-size:0.92rem;font-weight:700;text-decoration:none;
+}
+.mcta-call{background:var(--navy);color:white}
+.mcta-wa{background:var(--wa);color:white}
+.mcta .wa-ico{width:15px;height:15px;color:white}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--navy-ink);color:rgba(255,255,255,0.7);
+  padding:3rem clamp(1.25rem,4vw,3.5rem) 2rem;
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;
+  max-width:1440px;margin:0 auto;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.footer-brand{display:flex;align-items:center;gap:11px}
+.footer-brand-text{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.1rem;color:white}
+.footer-brand-sub{font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:2px}
+.footer-links{display:flex;gap:2.5rem;flex-wrap:wrap}
+.footer-col h5{font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.85rem}
+.footer-col a{display:block;font-size:0.88rem;color:rgba(255,255,255,0.72);text-decoration:none;margin-bottom:0.6rem;transition:color 0.15s}
+.footer-col a:hover{color:#FFC766}
+.footer-bottom{
+  max-width:1440px;margin:0 auto;padding-top:1.6rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:0.8rem;color:rgba(255,255,255,0.42)}
+.footer-tagline{font-family:'Baloo 2',sans-serif;font-size:0.86rem;font-weight:600;color:#FFC766}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity 0.6s cubic-bezier(0.22,1,0.36,1),transform 0.6s cubic-bezier(0.22,1,0.36,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){
+  .fade-up{opacity:1;transform:none;transition:none}
+}
+
+@media(max-width:600px){
+  .hero-stats{gap:1.5rem}
+  .services-grid{grid-template-columns:1fr}
+  .trust-items{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SVG ICON SPRITE — every reusable icon lives here once as a
+     <symbol> and is referenced elsewhere via <use href="#id">.
+     This is the "template" for icons: one definition, many uses,
+     and colour is controlled entirely through CSS `color`.
+     ═══════════════════════════════════════════════════════════════ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="ic-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.117 1.522 5.847L.057 23.514a.5.5 0 0 0 .617.608l5.812-1.521A11.93 11.93 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.892 0-3.658-.534-5.158-1.459l-.372-.22-3.445.902.921-3.36-.236-.384A9.945 9.945 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </symbol>
+    <symbol id="ic-wiring" viewBox="0 0 24 24">
+      <path d="M3 12c1.6-3 3.2-3 4.8 0s3.2 3 4.8 0 3.2-3 4.8 0 3.2 3 4.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="3" cy="12" r="1.4" fill="currentColor"/>
+      <circle cx="21" cy="12" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-downlight" viewBox="0 0 24 24">
+      <path d="M3 5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 16.5v3M9 20.5h6M7 9.5 5.7 8.2M17 9.5l1.3-1.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-home-bolt" viewBox="0 0 24 24">
+      <path d="M4 11.5 12 4l8 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 10.5V20h12v-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 12.3 10 17h2.4l-1 3.4 3.6-5h-2.2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-bulb" viewBox="0 0 24 24">
+      <path d="M9 18.5h6M10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M12 3a6.2 6.2 0 0 0-3.6 11.2c.5.36.85.93.85 1.55v1h5.5v-1c0-.62.35-1.19.85-1.55A6.2 6.2 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 7.2v5.3M9.6 10h4.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-panel" viewBox="0 0 24 24">
+      <rect x="5" y="3.5" width="14" height="17" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M9 7.8v3.4M15 7.2v4M9 13.8v3.4M15 13.8v3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="9" cy="11.3" r="1" fill="currentColor"/>
+      <circle cx="15" cy="11.3" r="1" fill="currentColor"/>
+      <circle cx="9" cy="17.3" r="1" fill="currentColor"/>
+      <circle cx="15" cy="17.3" r="1" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-conduit" viewBox="0 0 24 24">
+      <path d="M4 7h6a4.5 4.5 0 0 1 4.5 4.5v1A4.5 4.5 0 0 0 19 17h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="4" cy="7" r="1.6" fill="currentColor"/>
+      <circle cx="20" cy="17" r="1.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-wrench" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a4 4 0 0 0-5.2 4.9L4 16.7 7.3 20l5.5-5.5a4 4 0 0 0 4.9-5.2l-2.6 2.6-2.3-2.3 2.6-2.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- UTILITY BAR -->
+<div class="util-bar">
+  <div class="util-left dev">
+    <span class="util-item"><b>७ दिवस</b> उपलब्ध · <span data-bind="hours"></span></span>
+    <span class="util-item">📍 <span data-bind="address"></span></span>
+  </div>
+  <div class="util-right dev">
+    <span class="pulse-dot"></span>
+    आत्ता उपलब्ध — Emergency कॉल स्वीकारले जातात
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-bolt">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#E8920A" stroke="#FFD98A" stroke-width="0.5" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div class="nav-logo-text dev">श्री इलेक्ट्रिकल्स</div>
+      <div class="nav-logo-sub">Saurabh Lagad · Daund, Pune</div>
+    </div>
+  </a>
+  <div class="nav-links dev">
+    <a href="#services">सेवा</a>
+    <a href="#about">आमच्याबद्दल</a>
+    <a href="#process">कार्यपद्धती</a>
+    <a href="#faq">प्रश्न</a>
+    <a href="#contact">संपर्क</a>
+  </div>
+  <div class="nav-actions">
+    <a href="tel:9657564949" data-tel class="nav-call dev">📞 <span data-bind="phoneDisplay"></span></a>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="मेनू उघडा">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181A20" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mdrawer" id="mdrawer">
+  <div class="mdrawer-panel dev">
+    <button class="mdrawer-close" id="mdrawerClose" aria-label="बंद करा">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181A20" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+    <a href="#services">सेवा</a>
+    <a href="#about">आमच्याबद्दल</a>
+    <a href="#process">कार्यपद्धती</a>
+    <a href="#faq">प्रश्न</a>
+    <a href="#contact">संपर्क</a>
+    <a href="tel:9657564949" data-tel class="nav-call">📞 <span data-bind="phoneDisplay"></span> वर कॉल करा</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="circuit-bg"></div>
+  <div class="hero-left">
+    <div class="hero-trust fade-up dev">
+      <div class="trust-dot">✓</div>
+      विश्वसनीय इलेक्ट्रिशियन · दौंड, पुणे
+    </div>
+    <p class="hero-eyebrow dev">॥ श्री गणेशाय नमः ॥ &nbsp; ॥ श्री स्वामी समर्थ ॥</p>
+    <h1 class="hero-h1 dev fade-up">
+      <span class="accent">श्री</span> इलेक्ट्रिकल्स
+    </h1>
+    <p class="hero-desc dev fade-up">घरगुती व व्यावसायिक वायरिंग, एलईडी फिटिंग, स्विच बोर्ड आणि सर्व प्रकारच्या इलेक्ट्रिकल सेवा — दर्जेदार काम, वाजवी दरात, वेळेवर सेवा.</p>
+    <div class="hero-actions fade-up">
+      <a href="tel:9657564949" data-tel class="btn-primary dev">📞 &nbsp;आत्ता कॉल करा</a>
+      <a href="https://wa.me/919657564949" data-wa="general" target="_blank" rel="noopener noreferrer" class="btn-secondary dev">
+        <div class="wa-dot"><svg class="wa-ico"><use href="#ic-whatsapp"></use></svg></div>
+        WhatsApp वर संपर्क करा
+      </a>
+    </div>
+    <div class="hero-stats fade-up dev">
+      <div class="stat-item">
+        <span class="stat-num">१०+</span>
+        <span class="stat-lbl">वर्षांचा अनुभव</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">५००+</span>
+        <span class="stat-lbl">समाधानी ग्राहक</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">७</span>
+        <span class="stat-lbl">इलेक्ट्रिकल सेवा</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hcard hcard-back"></div>
+      <div class="hcard hcard-main">
+        <div class="hcard-visual">
+          <div class="hcard-visual-center dev">
+            <p>श्री इलेक्ट्रिकल्स</p>
+            <small>CERTIFIED ELECTRICIAN</small>
+          </div>
+          <div class="switch-row">
+            <div class="switch-tile on"></div>
+            <div class="switch-tile"></div>
+            <div class="switch-tile on"></div>
+            <div class="switch-tile"></div>
+          </div>
+        </div>
+        <div class="hcard-body dev">
+          <p class="hcard-name">सौरभ लगड</p>
+          <p class="hcard-addr">📍 <span data-bind="address"></span></p>
+          <div class="hcard-tags">
+            <span class="hcard-tag">वायरिंग</span>
+            <span class="hcard-tag">एलईडी फिटिंग</span>
+            <span class="hcard-tag">स्विच बोर्ड</span>
+            <span class="hcard-tag">दुरुस्ती</span>
+          </div>
+          <div class="hcard-phone-row">
+            <div class="wa-dot"><svg class="wa-ico"><use href="#ic-whatsapp"></use></svg></div>
+            <span data-bind="phoneDisplay"></span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-badge fb-top fade-up">
+        <div class="fb-icon fb-icon-green">✓</div>
+        <div class="dev">
+          <div class="fb-label">Status</div>
+          <div class="fb-value" style="color:var(--green)">उपलब्ध आहे</div>
+        </div>
+      </div>
+      <div class="floating-badge fb-btm fade-up">
+        <div class="fb-icon fb-icon-gold">⭐</div>
+        <div class="dev">
+          <div class="fb-label">ग्राहक रेटिंग</div>
+          <div class="fb-value" style="color:var(--amber-deep)">५.० / ५.०</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES (cards are rendered from the SERVICES constant by script.js below) -->
+<div class="section" id="services">
+  <div class="sec-head fade-up">
+    <span class="sec-tag dev">आमच्या सेवा</span>
+    <h2 class="sec-title dev">प्रदान करण्यात येणाऱ्या सेवा</h2>
+    <p class="sec-sub dev">घर असो किंवा व्यवसाय — सर्व इलेक्ट्रिकल गरजा आम्ही पूर्ण करतो. प्रत्येक सेवेखालील "चौकशी करा" दाबून थेट WhatsApp वर विचारा.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid"><!-- JS render --></div>
+</div>
+
+<!-- WHY US -->
+<div class="why-section" id="about">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div>
+        <div class="sec-head fade-up" style="margin-bottom:2rem">
+          <span class="sec-tag dev">आम्ही का?</span>
+          <h2 class="sec-title dev">आमची खास वैशिष्ट्ये</h2>
+        </div>
+        <div class="why-features">
+          <div class="why-feat fade-up dev">
+            <div class="why-feat-icon" style="background:rgba(215,48,31,0.16)">🏆</div>
+            <div class="why-feat-text">
+              <h4>दर्जेदार काम</h4>
+              <p>ISI मानांकित साहित्य वापरून उच्च दर्जाचे काम केले जाते. प्रत्येक काम पूर्ण झाल्यानंतर तपासणी केली जाते.</p>
+            </div>
+          </div>
+          <div class="why-feat fade-up dev">
+            <div class="why-feat-icon" style="background:rgba(27,138,74,0.18)">💰</div>
+            <div class="why-feat-text">
+              <h4>वाजवी दर</h4>
+              <p>कामाआधी स्पष्ट अंदाजपत्रक दिले जाते. कोणताही छुपा खर्च नाही — पारदर्शक किंमती.</p>
+            </div>
+          </div>
+          <div class="why-feat fade-up dev">
+            <div class="why-feat-icon" style="background:rgba(232,146,10,0.2)">⏰</div>
+            <div class="why-feat-text">
+              <h4>वेळेवर सेवा</h4>
+              <p>ठरवलेल्या वेळेत काम पूर्ण करण्याची हमी. Emergency कामे त्वरित केली जातात.</p>
+            </div>
+          </div>
+          <div class="why-feat fade-up dev">
+            <div class="why-feat-icon" style="background:rgba(235,238,249,0.9)">🤝</div>
+            <div class="why-feat-text">
+              <h4>ग्राहक समाधान</h4>
+              <p>काम पूर्ण झाल्यावर ग्राहक समाधानी नसेल तर पुन्हा तपासणी केली जाते — विनामूल्य.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="avatar dev">सौ</div>
+            <div class="dev">
+              <div class="profile-name">सौरभ लगड</div>
+              <div class="profile-role">मालक, श्री इलेक्ट्रिकल्स</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="profile-stats dev">
+            <div class="pstat">
+              <div class="pstat-n">१०+</div>
+              <div class="pstat-l">वर्षे अनुभव</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-n">५००+</div>
+              <div class="pstat-l">ग्राहक</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-n">५.०</div>
+              <div class="pstat-l">रेटिंग</div>
+            </div>
+          </div>
+          <div class="profile-tags dev">
+            <span class="ptag ptag-navy">अनुभवी कारागीर</span>
+            <span class="ptag ptag-green">विश्वसनीय</span>
+            <span class="ptag ptag-gold">वाजवी दर</span>
+          </div>
+          <div class="profile-cta dev">
+            <a href="tel:9657564949" data-tel class="pcta-btn pcta-call">📞 &nbsp; <span data-bind="phoneDisplay"></span> वर कॉल करा</a>
+            <a href="https://wa.me/919657564949" data-wa="general" target="_blank" rel="noopener noreferrer" class="pcta-btn pcta-wa"><svg class="wa-ico"><use href="#ic-whatsapp"></use></svg> &nbsp; WhatsApp वर संदेश पाठवा</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="section process-rail" id="process">
+  <div class="sec-head fade-up" style="text-align:center;margin:0 auto 3rem;max-width:600px">
+    <span class="sec-tag dev" style="justify-content:center">कार्यपद्धती</span>
+    <h2 class="sec-title dev">आम्ही कसे काम करतो?</h2>
+    <p class="sec-sub dev">संपर्कापासून हस्तांतरापर्यंत — चार सोप्या टप्प्यांत</p>
+  </div>
+  <div class="process-steps">
+    <div class="proc-step fade-up dev">
+      <div class="proc-num">०१</div>
+      <div class="proc-icon">📞</div>
+      <div class="proc-title">संपर्क करा</div>
+      <p class="proc-desc">फोन किंवा WhatsApp वर आम्हाला कळवा — कोणत्या कामासाठी आवश्यकता आहे ते सांगा.</p>
+    </div>
+    <div class="proc-step fade-up dev">
+      <div class="proc-num">०२</div>
+      <div class="proc-icon">🔍</div>
+      <div class="proc-title">तपासणी</div>
+      <p class="proc-desc">आम्ही भेट देऊन सर्व काम तपासतो आणि स्पष्ट अंदाजपत्रक देतो.</p>
+    </div>
+    <div class="proc-step fade-up dev">
+      <div class="proc-num">०३</div>
+      <div class="proc-icon">🛠️</div>
+      <div class="proc-title">काम सुरू</div>
+      <p class="proc-desc">अनुभवी कारागीर दर्जेदार साहित्य वापरून वेळेत काम पूर्ण करतात.</p>
+    </div>
+    <div class="proc-step fade-up dev">
+      <div class="proc-num">०४</div>
+      <div class="proc-icon">✅</div>
+      <div class="proc-title">तपासणी व हस्तांतर</div>
+      <p class="proc-desc">काम पूर्ण झाल्यावर आपल्यासमोर सर्व तपासले जाते — समाधानी नसेल तर पुन्हा तपासणी.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS (rendered from the TESTIMONIALS constant) -->
+<div class="testi-section">
+  <div class="section">
+    <div class="sec-head fade-up">
+      <span class="sec-tag dev">ग्राहक अनुभव</span>
+      <h2 class="sec-title dev">आमचे ग्राहक काय म्हणतात</h2>
+    </div>
+    <div class="testi-grid" id="testiGrid"><!-- JS render --></div>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="sec-head fade-up">
+      <span class="sec-tag dev">आमची ताकद</span>
+      <h2 class="sec-title dev">संख्यांमध्ये विश्वास</h2>
+    </div>
+    <div class="trust-items dev">
+      <div class="trust-item fade-up">
+        <div class="trust-item-num">५००+</div>
+        <div class="trust-item-lbl">समाधानी ग्राहक</div>
+      </div>
+      <div class="trust-item fade-up">
+        <div class="trust-item-num">१०+</div>
+        <div class="trust-item-lbl">वर्षांचा अनुभव</div>
+      </div>
+      <div class="trust-item fade-up">
+        <div class="trust-item-num">७</div>
+        <div class="trust-item-lbl">इलेक्ट्रिकल सेवा</div>
+      </div>
+      <div class="trust-item fade-up">
+        <div class="trust-item-num">१००%</div>
+        <div class="trust-item-lbl">ग्राहक समाधान हमी</div>
+      </div>
+    </div>
+    <div class="trust-tagline fade-up dev">
+      <div class="trust-tagline-text">तुमची गरज, <span>आमची जबाबदारी!</span></div>
+      <div class="trust-badge">⚡ सुरक्षित · दर्जेदार · विश्वासाई</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ (rendered from the FAQS constant) -->
+<div class="section faq-section" id="faq">
+  <div class="sec-head fade-up">
+    <span class="sec-tag dev">वारंवार विचारले जाणारे प्रश्न</span>
+    <h2 class="sec-title dev">तुमच्या मनातील प्रश्न</h2>
+  </div>
+  <div class="fade-up" id="faqList"><!-- JS render --></div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="sec-head fade-up">
+    <span class="sec-tag dev">संपर्क</span>
+    <h2 class="sec-title dev">आजच संपर्क साधा</h2>
+    <p class="sec-sub dev">तुमची इलेक्ट्रिकल समस्या आम्हाला सांगा — आम्ही लवकरात लवकर भेट देऊ</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-block fade-up dev">
+      <div class="contact-row">
+        <div class="crow-icon">📍</div>
+        <div>
+          <div class="crow-lbl">पत्ता</div>
+          <div class="crow-val" data-bind="address"></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="crow-icon">👤</div>
+        <div>
+          <div class="crow-lbl">मालक</div>
+          <div class="crow-val">सौरभ लगड</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="crow-icon">📞</div>
+        <div>
+          <div class="crow-lbl">फोन / WhatsApp</div>
+          <div class="crow-val" data-bind="phoneDisplay"></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="crow-icon">🕐</div>
+        <div>
+          <div class="crow-lbl">उपलब्धता</div>
+          <div class="crow-val" data-bind="hoursFull"></div>
+        </div>
+      </div>
+    </div>
+    <div class="booking-card fade-up">
+      <div class="booking-card-header dev">
+        <p>आत्ताच बुक करा</p>
+        <h3>श्री इलेक्ट्रिकल्ससोबत भेट निश्चित करा</h3>
+      </div>
+      <div class="booking-card-body dev">
+        <a href="tel:9657564949" data-tel class="bcard-cta bcard-red">📞 &nbsp; <span data-bind="phoneDisplay"></span> वर कॉल करा</a>
+        <div class="bcard-divider">किंवा</div>
+        <a href="https://wa.me/919657564949" data-wa="booking" target="_blank" rel="noopener noreferrer" class="bcard-cta bcard-wa"><svg class="wa-ico"><use href="#ic-whatsapp"></use></svg> &nbsp; WhatsApp वर मेसेज करा</a>
+        <div class="bcard-trust" data-bind="responseTimeLine"></div>
+        <p class="bcard-note">सोमवार ते रविवार उपलब्ध · Emergency सेवाही दिली जाते</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo-bolt">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#E8920A" stroke="#FFD98A" stroke-width="0.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="dev">
+        <div class="footer-brand-text">श्री इलेक्ट्रिकल्स</div>
+        <div class="footer-brand-sub" data-bind="address"></div>
+      </div>
+    </div>
+    <div class="footer-links dev">
+      <div class="footer-col">
+        <h5>सेवा</h5>
+        <a href="#services">वायरिंग</a>
+        <a href="#services">एलईडी फिटिंग</a>
+        <a href="#services">स्विच बोर्ड</a>
+        <a href="#services">दुरुस्ती</a>
+      </div>
+      <div class="footer-col">
+        <h5>पेज</h5>
+        <a href="#about">आमच्याबद्दल</a>
+        <a href="#process">कार्यपद्धती</a>
+        <a href="#faq">प्रश्न</a>
+        <a href="#contact">संपर्क</a>
+      </div>
+      <div class="footer-col">
+        <h5>संपर्क</h5>
+        <a href="tel:9657564949" data-tel><span data-bind="phoneDisplay"></span></a>
+        <a href="https://wa.me/919657564949" data-wa="general" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© २०२५ श्री इलेक्ट्रिकल्स · दहिटणे, दौंड, पुणे</div>
+    <div class="footer-tagline dev">⚡ तुमची गरज, आमची जबाबदारी!</div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-cta-bar dev">
+  <a href="tel:9657564949" data-tel class="mcta mcta-call">📞 कॉल करा</a>
+  <a href="https://wa.me/919657564949" data-wa="general" target="_blank" rel="noopener noreferrer" class="mcta mcta-wa"><svg class="wa-ico"><use href="#ic-whatsapp"></use></svg> WhatsApp</a>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   1. CONSTANTS — single source of truth for business details.
+      Change a phone number / address / hours ONCE here and every
+      tel:, wa.me, and displayed-text instance on the page updates.
+   ════════════════════════════════════════════════════════════════ */
+const CONFIG = Object.freeze({
+  businessName : 'श्री इलेक्ट्रिकल्स',
+  ownerName    : 'सौरभ लगड',
+  phone        : '9657564949',          // used in tel: links
+  phoneDisplay : '९६५७५६४९४९',           // shown to the user
+  whatsapp     : '919657564949',        // used in wa.me links (country code + number)
+  address      : 'दहिटणे, ता. दौंड, जि. पुणे – ४१२२०७',
+  hours        : 'सकाळी ७ ते रात्री ९',
+  hoursFull    : 'सोमवार – रविवार · सकाळी ७ ते रात्री ९',
+  responseTime : '३० मिनिटांत'
+});
+
+/* Pre-filled WhatsApp message templates — keyed so any CTA on the
+   page can opt into the right context via a `data-wa="<key>"` attribute. */
+const MESSAGES = {
+  general : `नमस्कार ${CONFIG.ownerName} जी, मी तुमची वेबसाईट पाहिली. मला इलेक्ट्रिकल कामाबद्दल चौकशी करायची आहे.`,
+  booking : `नमस्कार, मला ${CONFIG.businessName} सोबत भेटीची वेळ ठरवायची आहे. कृपया उपलब्ध वेळ कळवा.`,
+  service : (serviceName) => `नमस्कार, मला "${serviceName}" या सेवेबद्दल माहिती व अंदाजपत्रक हवे आहे. कृपया संपर्क करा.`
+};
+
+/* ════════════════════════════════════════════════════════════════
+   2. CONTENT DATA — services / testimonials / FAQs as plain arrays.
+      Adding, removing or reordering a card means editing ONE array
+      entry, not hunting through repeated HTML blocks.
+   ════════════════════════════════════════════════════════════════ */
+const SERVICES = [
+  { icon:'ic-wiring',     accent:'red',  title:'पट्टी वायरिंग',
+    desc:'घरगुती व व्यावसायिक जागांसाठी सुरक्षित व टिकाऊ पट्टी वायरिंग' },
+  { icon:'ic-downlight',  accent:'navy', title:'पी.ओ.पी. अंडरग्राउंड लाईट फिटिंग',
+    desc:'छताखाली सुबक लपवलेल्या लाईट फिटिंगसाठी तज्ञ सेवा' },
+  { icon:'ic-home-bolt',  accent:'gold', title:'घरगुती व व्यावसायिक वायरिंग',
+    desc:'नवीन बांधकाम ते जुन्या घरांचे re-wiring — सर्व सेवा' },
+  { icon:'ic-bulb',       accent:'red',  title:'एलईडी लाईट फिटिंग',
+    desc:'ऊर्जाबचत एलईडी दिवे बसवणे व जुने बदलणे' },
+  { icon:'ic-panel',      accent:'navy', title:'स्विच बोर्ड व एमसीबी फिटिंग',
+    desc:'मॉडुलर स्विच बोर्ड आणि एमसीबी panel installation' },
+  { icon:'ic-conduit',    accent:'gold', title:'पीव्हीसी पाईपिंग व कंड्युट फिटिंग',
+    desc:'वायर संरक्षणासाठी उच्च दर्जाचे PVC conduit काम' },
+  { icon:'ic-wrench',     accent:'red',  title:'सर्व प्रकारची इलेक्ट्रिकल दुरुस्ती',
+    desc:'short circuit, tripping, loose connections — सर्व दुरुस्ती' }
+];
+
+const TESTIMONIALS = [
+  { initial:'सं', name:'संदीप जाधव',  loc:'दौंड, पुणे',
+    quote:'घरातील संपूर्ण वायरिंगचे काम अतिशय व्यवस्थित आणि वेळेत पूर्ण केले. साहित्याचा दर्जाही उत्तम होता.' },
+  { initial:'प्र', name:'प्रिया देशमुख', loc:'यवत, पुणे',
+    quote:'शॉप मध्ये एलईडी फिटिंग आणि स्विच बोर्डचे काम केले. किंमतही वाजवी आणि काम अगदी नीटनेटके.' },
+  { initial:'रा', name:'राहुल कदम',   loc:'केडगाव, दौंड',
+    quote:'रात्री अचानक शॉर्ट सर्किट झाले, फोन केल्यावर लगेच येऊन दुरुस्त केले. खूप विश्वासू आणि वेळेचे पक्के.' }
+];
+
+const FAQS = [
+  { q:'Emergency कॉल किती लवकर attend केला जातो?',
+    a:'दौंड परिसरात साधारण ३०–४५ मिनिटांत आम्ही पोहोचतो. रात्री उशिरा देखील Emergency सेवा उपलब्ध आहे.' },
+  { q:'काम सुरू करण्याआधी अंदाजपत्रक मिळते का?',
+    a:'होय, जागेची पाहणी केल्यानंतर स्पष्ट आणि लेखी अंदाजपत्रक दिले जाते. कोणताही छुपा खर्च आकारला जात नाही.' },
+  { q:'तुम्ही कोणत्या भागात सेवा देता?',
+    a:'दौंड, यवत, केडगाव आणि आसपासच्या सर्व गावांमध्ये आम्ही सेवा पुरवतो.' },
+  { q:'काम पूर्ण झाल्यावर वॉरंटी मिळते का?',
+    a:'होय, प्रत्येक कामावर सेवा हमी दिली जाते. ग्राहक समाधानी नसेल तर विनामूल्य पुन्हा तपासणी केली जाते.' }
+];
+
+/* ════════════════════════════════════════════════════════════════
+   3. LINK HELPERS
+   ════════════════════════════════════════════════════════════════ */
+const telHref = () => `tel:${CONFIG.phone}`;
+const waHref  = (message) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+
+/* ════════════════════════════════════════════════════════════════
+   4. RENDER FUNCTIONS — build each section's markup from the data
+      above, so the HTML never duplicates content by hand.
+   ════════════════════════════════════════════════════════════════ */
+function renderServices(){
+  const grid = document.getElementById('servicesGrid');
+  grid.innerHTML = SERVICES.map(s => `
+    <div class="srv-card fade-up dev" data-accent="${s.accent}">
+      <div class="srv-icon"><svg class="srv-icon-svg"><use href="#${s.icon}"></use></svg></div>
+      <p class="srv-title">${s.title}</p>
+      <p class="srv-desc">${s.desc}</p>
+      <a class="srv-inquire" href="${waHref(MESSAGES.service(s.title))}" target="_blank" rel="noopener noreferrer" aria-label="${s.title} बद्दल WhatsApp वर चौकशी करा">
+        <svg class="wa-ico"><use href="#ic-whatsapp"></use></svg> चौकशी करा
+      </a>
+    </div>`).join('');
+}
+
+function renderTestimonials(){
+  const grid = document.getElementById('testiGrid');
+  grid.innerHTML = TESTIMONIALS.map(t => `
+    <div class="testi-card fade-up dev">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">${t.quote}</p>
+      <div class="testi-person">
+        <div class="testi-avatar">${t.initial}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-loc">${t.loc}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderFAQ(){
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQS.map((f,i) => `
+    <div class="faq-item${i===0?' open':''}">
+      <button type="button" class="faq-q dev"><span>${f.q}</span><span class="plus" aria-hidden="true">+</span></button>
+      <div class="faq-a dev">${f.a}</div>
+    </div>`).join('');
+}
+
+/* Fill every element/link tagged with data-bind / data-tel / data-wa
+   from CONFIG + MESSAGES — keeps phone numbers & addresses consistent
+   site-wide without hunting through the markup. */
+function bindGlobalLinks(){
+  document.querySelectorAll('[data-tel]').forEach(el => { el.href = telHref(); });
+  document.querySelectorAll('[data-wa]').forEach(el => {
+    const key = el.getAttribute('data-wa');
+    el.href = waHref(MESSAGES[key] || MESSAGES.general);
+  });
+  document.querySelectorAll('[data-bind="phoneDisplay"]').forEach(el => { el.textContent = CONFIG.phoneDisplay; });
+  document.querySelectorAll('[data-bind="address"]').forEach(el => { el.textContent = CONFIG.address; });
+  document.querySelectorAll('[data-bind="hours"]').forEach(el => { el.textContent = CONFIG.hours; });
+  document.querySelectorAll('[data-bind="hoursFull"]').forEach(el => { el.textContent = CONFIG.hoursFull; });
+  document.querySelectorAll('[data-bind="responseTimeLine"]').forEach(el => { el.textContent = `✓ सरासरी प्रतिसाद वेळ — ${CONFIG.responseTime}`; });
+}
+
+/* ════════════════════════════════════════════════════════════════
+   5. UI BEHAVIOUR — scroll reveal, sticky nav shadow, mobile drawer,
+      FAQ accordion (event-delegated since items are rendered above).
+   ════════════════════════════════════════════════════════════════ */
+function initScrollReveal(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const siblings = [...entry.target.parentElement.querySelectorAll('.fade-up')];
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), Math.min(idx,6) * 70);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+}
+
+function initNavScroll(){
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive:true });
+}
+
+function initMobileDrawer(){
+  const menuBtn = document.getElementById('menuBtn');
+  const mdrawer = document.getElementById('mdrawer');
+  const mdrawerClose = document.getElementById('mdrawerClose');
+  menuBtn.addEventListener('click', () => mdrawer.classList.add('open'));
+  mdrawerClose.addEventListener('click', () => mdrawer.classList.remove('open'));
+  mdrawer.addEventListener('click', e => { if(e.target === mdrawer) mdrawer.classList.remove('open'); });
+  mdrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mdrawer.classList.remove('open')));
+}
+
+function initFAQAccordion(){
+  document.getElementById('faqList').addEventListener('click', e => {
+    const q = e.target.closest('.faq-q');
+    if(!q) return;
+    const item = q.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('#faqList .faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════
+   6. BOOT
+   ════════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderServices();
+  renderTestimonials();
+  renderFAQ();
+  bindGlobalLinks();
+  initFAQAccordion();
+  initNavScroll();
+  initMobileDrawer();
+  initScrollReveal(); // must run last so it can see all rendered .fade-up nodes
+});
+</script>
+</body>
+</html>
